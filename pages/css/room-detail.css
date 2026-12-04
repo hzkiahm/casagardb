@@ -1,0 +1,140 @@
+/* Shared layout for the six room detail pages. */
+.topbar {
+  height: 68px;
+  background: linear-gradient(90deg, #465526d9, #52612ed9),
+    url('https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1600&q=80') center 48% / cover;
+}
+.top-brand { color: white; text-decoration: none; }
+.top-brand { font-size: 24px; font-weight: 400; letter-spacing: 0; }
+.nav-btn { color: white; text-decoration: none; }
+.detail-wrap { width: 100%; max-width: 1020px; margin: 0 auto; padding: 28px 20px 55px; }
+.detail-top { width: 100%; max-width: 780px; margin: 0 auto 20px; }
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--olive);
+  font-size: 12px;
+  text-decoration: none;
+}
+.back-icon {
+  display: grid;
+  width: 27px;
+  height: 27px;
+  place-items: center;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 2px 5px #0003;
+  color: var(--olive);
+  font-size: 22px;
+  line-height: 1;
+}
+.detail-card {
+  display: grid;
+  grid-template-columns: minmax(0, 3.43fr) minmax(170px, 1fr);
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e9e5db;
+  border-radius: 17px;
+  box-shadow: 0 3px 3px #0003;
+}
+.detail-main { min-width: 0; }
+.carousel {
+  position: relative;
+  height: clamp(250px, 29vw, 320px);
+  background: #e7e3d8 center / cover no-repeat;
+}
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 42px;
+  padding: 0;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  color: white;
+  font-size: 32px;
+  text-shadow: 0 1px 5px #3339;
+}
+.carousel-arrow.prev { left: 16px; }
+.carousel-arrow.next { right: 16px; }
+.carousel.single-photo .carousel-arrow,
+.carousel.single-photo .carousel-dots { display: none; }
+.carousel-dots {
+  position: absolute;
+  bottom: 17px;
+  left: 50%;
+  display: flex;
+  gap: 5px;
+  transform: translateX(-50%);
+}
+.carousel-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #ffffffa8;
+}
+.carousel-dot.active { background: white; }
+.detail-copy { min-height: 136px; padding: 24px 28px; }
+.detail-copy h1 {
+  margin: 0 0 12px;
+  color: var(--olive);
+  font: 800 21px Manrope, sans-serif;
+  text-transform: uppercase;
+}
+.detail-copy p { max-width: 700px; margin: 0; color: #77776d; font-size: 11px; line-height: 1.5; overflow-wrap: break-word; }
+.detail-side {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 35px 19px 29px;
+  border-left: 1px solid var(--line);
+}
+.amenity-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.amenity-list li { display: flex; align-items: center; gap: 8px; color: #555b43; font-size: 10px; white-space: nowrap; }
+.amenity-check {
+  display: grid;
+  width: 13px;
+  height: 13px;
+  flex: 0 0 13px;
+  place-items: center;
+  border-radius: 3px;
+  background: var(--olive);
+  color: white;
+  font-size: 9px;
+  font-weight: 700;
+}
+.detail-book { padding-top: 24px; text-align: center; }
+.detail-price { margin: 0 0 12px; color: #535943; font-size: 17px; font-style: italic; white-space: nowrap; }
+.btn.book {
+  padding: 12px 15px;
+  border-radius: 11px;
+  background: var(--olive);
+  box-shadow: 0 2px 3px #0004;
+  font-size: 15px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.btn.book:hover { background: var(--olive-dark); }
+.room-card { cursor: pointer; }
+.room-card:focus-visible { outline: 3px solid #d29332; outline-offset: 3px; }
+@media (max-width: 680px) {
+  .detail-wrap { padding: 22px 14px 40px; }
+  .detail-card { grid-template-columns: 1fr; }
+  .carousel { height: 250px; }
+  .detail-copy { min-height: 0; padding: 21px; }
+  .detail-side { gap: 20px; padding: 21px; border-top: 1px solid var(--line); border-left: 0; }
+  .amenity-list { grid-template-columns: 1fr 1fr; }
+  .detail-book { display: flex; align-items: center; justify-content: space-between; padding-top: 0; }
+  .detail-price { margin: 0; }
+}
