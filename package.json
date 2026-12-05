@@ -1,9 +1,10 @@
 {
   "name": "casagar",
   "version": "1.0.0",
-  "description": "Casagar is a static room reservation prototype. Open `index.html` to enter the app.",
+  "description": "Casagar room reservation app with an Express and MongoDB backend.",
   "main": "index.js",
   "scripts": {
+    "start": "node server.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
