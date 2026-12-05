@@ -24,6 +24,16 @@ const Reservation = mongoose.model(
   })
 );
 
+const Customers = mongoose.model(
+  "Customer",
+  new mongoose.Schema({
+    email: String,
+    contact: String,
+    name: String,
+    address: String,
+  })
+);
+
 app.post("/booking", async (req, res) => {
   try {
     const reservation = await Reservation.create(req.body);

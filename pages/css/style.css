@@ -126,7 +126,9 @@ button:focus-visible,input:focus-visible {
   font-family:Manrope,sans-serif;
   font-size:19px;
   letter-spacing:1px;
-  font-weight:700
+  font-weight:700;
+  color:#fff;
+  text-decoration:none
 }
 .top-actions {
   display:flex;
@@ -474,10 +476,6 @@ button:focus-visible,input:focus-visible {
   width:calc(100% - 20px);
   margin:28px auto 0;
   background:linear-gradient(90deg,#465526d9,#52612ed9),url('https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1600&q=80') center 48%/cover
-}
-.top-brand {
-  color:#fff;
-  text-decoration:none
 }
 .nav-btn {
   color:#fff;

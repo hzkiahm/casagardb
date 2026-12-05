@@ -53,9 +53,21 @@
   grid-template-columns: 33.3% 27.3% 39.4%;
   border-bottom: 2px solid #d6d6d6;
 }
-.booking-room-copy { min-width: 0; overflow: hidden; padding: 42px 52px; }
-.booking-room-copy h1 { margin-bottom: 14px; font-size: 40px; }
-.booking-room-copy p { max-width: 100%; font-size: 14px; line-height: 1.28; overflow-wrap: break-word; }
+.booking-room-copy { 
+  min-width: 0; 
+  overflow: hidden; 
+  padding: 30px 52px; 
+}
+.booking-room-copy h1 { 
+  margin-bottom: 14px; 
+  font-size: 40px; 
+}
+.booking-room-copy p { 
+  max-width: 100%; 
+  font-size: 14px; 
+  line-height: 1.28; 
+  overflow-wrap: break-word; 
+}
 .booking-amenities {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-rows: repeat(5, auto);
@@ -63,8 +75,19 @@
   gap: 12px 18px;
   padding: 42px 34px 42px 54px;
 }
-.booking-amenities li { min-width: 0; gap: 12px; font-size: 14px; white-space: normal; }
-.booking-amenities .amenity-check { width: 20px; height: 20px; flex-basis: 20px; font-size: 13px; }
+.booking-amenities li { 
+  min-width: 0; 
+  gap: 12px; 
+  font-size: 14px; 
+  white-space: normal; 
+}
+.booking-amenities 
+.amenity-check { 
+  width: 20px; 
+  height: 20px; 
+  flex-basis: 20px; 
+  font-size: 13px; 
+}
 .booking-choices {
   min-height: 502px;
   grid-template-columns: 1fr 1fr .65fr;
@@ -112,7 +135,11 @@
   .booking-receipt-page { min-height: calc(100vh - 68px); }
   .booking-page { min-height: calc(100vh - 68px); padding-top: 22px; padding-bottom: 20px; }
   .booking-page .detail-top { margin-bottom: 8px; }
-  .booking-page .back-link { gap: 10px; font-size: 15px; }
+
+  .booking-page .back-link { 
+    gap: 15px; 
+    font-size: 15px; 
+  }
   .booking-page .back-icon { width: 34px; height: 34px; font-size: 24px; }
   .booking-card { width: min(1354px, 80vw, calc(171vh - 260px)); max-width: none; }
   .booking-room { min-height: calc(36.5vh - 55.5px); }
@@ -138,7 +165,10 @@
   .nav-btn { font-size: 13px; }
   .booking-page { min-height: calc(100vh - 68px); padding-top: 12px; padding-bottom: 8px; }
   .booking-page .detail-top { margin-bottom: 8px; }
-  .booking-page .back-link { gap: 9px; font-size: 14px; }
+  .booking-page .back-link { 
+    gap: 9px; 
+    font-size: 14px; 
+  }
   .booking-page .back-icon { width: 30px; height: 30px; font-size: 22px; }
   .booking-card { width: min(1354px, 80vw, calc(171vh - 215px)); max-width: none; }
   .booking-room { min-height: calc(36.5vh - 46px); }
