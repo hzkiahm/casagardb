@@ -110,9 +110,12 @@
       event.preventDefault();
       if (confirmButton.disabled) return;
 
+      const currentUser = app.getUser();
+
       const booking = {
         id: Date.now(),
-        email: app.getUser()?.email || null,
+        customerName: currentUser?.name || "Guest",
+        email: currentUser?.email || "",
         room: room.name,
         roomId: room.id,
         price: Number(document.querySelector("#totalPrice").textContent.replaceAll(",", "")),
@@ -128,17 +131,23 @@
         },
         body: JSON.stringify(booking)
       })
-      .then(response => response.json())
+      .then(async (response) => {
+        const data = await response.json();
+        if (!response.ok) {
+          throw new Error(data.error || "Server error");
+        }
+        return data;
+      })
       .then(data => {
         console.log("Booking saved:", data);
         app.renderReceipt(booking, formatDate);
       })
       .catch(error => {
-        console.error(error);
-        alert("Failed to save booking");
+        console.error("Booking error:", error);
+        alert("Failed to save booking: " + error.message);
       });
     });
-  };
+  }
 
   app.renderReceipt = (booking, formatDate) => {
     const nights = Math.ceil(

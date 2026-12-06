@@ -1,10 +1,17 @@
-/* Booking calendar page, sized to match the supplied Figma frame. */
+
 .topbar {
   height: 68px;
   margin: 0;
   padding: 0 32px;
 }
-.top-brand { font-size: 24px; font-weight: 400; letter-spacing: 0; }
+.top-brand {
+  font-family:Manrope,sans-serif;
+  font-size:19px;
+  letter-spacing:1px;
+  font-weight:700;
+  color:#fff;
+  text-decoration:none
+}
 .top-actions { gap: 22px; }
 .nav-btn { font-size: 14px; font-weight: 400; }
 .booking-page {
@@ -40,8 +47,8 @@
   line-height: 1;
 }
 .booking-card {
-  width: min(1354px, 80vw);
-  max-width: 1354px;
+  width: min(1100px, 80vw);
+  max-width: 1100px;
   margin: 0 auto;
   overflow: hidden;
   border-radius: 30px;
@@ -49,60 +56,95 @@
   box-shadow: 0 3px 4px #0004;
 }
 .booking-room {
-  min-height: 289px;
-  grid-template-columns: 33.3% 27.3% 39.4%;
+  display: grid;
+  min-height: 360px;
+  grid-template-columns: 36% 29% 35%;
   border-bottom: 2px solid #d6d6d6;
 }
-.booking-room-copy { 
-  min-width: 0; 
-  overflow: hidden; 
-  padding: 30px 52px; 
+.booking-cover {
+  min-height: 360px;
+  background-size: cover;
+  background-position: center;
 }
-.booking-room-copy h1 { 
-  margin-bottom: 14px; 
-  font-size: 40px; 
+.booking-room-copy {
+  min-width: 0;
+  overflow: hidden;
+  padding: 40px 44px;
+  align-self: center;
 }
-.booking-room-copy p { 
-  max-width: 100%; 
-  font-size: 14px; 
-  line-height: 1.28; 
-  overflow-wrap: break-word; 
+.booking-room-copy h1 {
+  margin-bottom: 16px;
+  font-size: 46px;
+}
+.booking-room-copy p {
+  max-width: 100%;
+  font-size: 16px; 
+  line-height: 1.5;
+  overflow-wrap: break-word;
 }
 .booking-amenities {
+  display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-rows: repeat(5, auto);
   grid-auto-flow: column;
-  gap: 12px 18px;
-  padding: 42px 34px 42px 54px;
+  align-content: center;
+  gap: 16px 20px;
+  padding: 40px 36px;
 }
-.booking-amenities li { 
-  min-width: 0; 
-  gap: 12px; 
-  font-size: 14px; 
-  white-space: normal; 
+.booking-amenities li {
+  min-width: 0;
+  gap: 12px;
+  font-size: 15px; 
+  white-space: normal;
 }
-.booking-amenities 
-.amenity-check { 
-  width: 20px; 
-  height: 20px; 
-  flex-basis: 20px; 
-  font-size: 13px; 
+.booking-amenities .amenity-check {
+  width: 22px;
+  height: 22px;
+  flex-basis: 22px;
+  font-size: 13px;
 }
+
+/* 2. MAS COMPACT NA BOTTOM SECTION (Check In, Check Out, Total & Button) */
 .booking-choices {
-  min-height: 502px;
-  grid-template-columns: 1fr 1fr .65fr;
-  gap: 40px;
-  padding: 48px 108px 92px;
+  display: grid;
+  min-height: 240px; /* Binabaan mula 502px */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 28px;
+  padding: 28px clamp(32px, 6vw, 90px) 36px;
 }
-.date-choice { gap: 24px; font-size: 25px; }
+.date-choice {
+  justify-items: center;
+  gap: 12px;
+  font-size: 18px;
+}
 .date-box {
-  min-height: 302px;
-  gap: 0;
-  border-radius: 30px;
+  min-height: 110px; 
+  max-width: 320px;
+  width: 100%;
+  border-radius: 20px;
   box-shadow: 0 2px 11px #0002;
 }
-.date-box strong { font-size: 20px; }
-.booking-total { align-self: center; padding: 0; }
+.date-box strong {
+  font-size: 17px;
+}
+.booking-total {
+  align-self: center;
+  padding: 0;
+}
+.price-hint {
+  font-size: 16px;
+  line-height: 1.2;
+}
+.booking-total p {
+  margin: 10px 0 16px;
+  font-size: 24px;
+}
+.booking-total .btn.book {
+  padding: 14px 26px;
+  border-radius: 14px;
+  font-size: 20px;
+}
 .price-hint { font-size: 20px; line-height: 1.15; }
 .booking-total p { margin: 25px 0 32px; font-size: 30px; }
 .booking-total .btn.book { padding: 20px 31px; border-radius: 20px; font-size: 28px; }
@@ -133,29 +175,38 @@
 @media (max-height: 950px) and (min-width: 721px) {
   .topbar { height: 68px; }
   .booking-receipt-page { min-height: calc(100vh - 68px); }
-  .booking-page { min-height: calc(100vh - 68px); padding-top: 22px; padding-bottom: 20px; }
-  .booking-page .detail-top { margin-bottom: 8px; }
+  .booking-page { min-height: calc(100vh - 68px); padding-top: 22px; padding-bottom: 24px; }
+  .booking-page .detail-top { margin-bottom: 10px; }
 
   .booking-page .back-link { 
     gap: 15px; 
-    font-size: 15px; 
+    font-size: 
+    15px; 
   }
   .booking-page .back-icon { width: 34px; height: 34px; font-size: 24px; }
-  .booking-card { width: min(1354px, 80vw, calc(171vh - 260px)); max-width: none; }
-  .booking-room { min-height: calc(36.5vh - 55.5px); }
-  .booking-room-copy { padding-top: 28px; padding-bottom: 28px; }
-  .booking-room-copy h1 { margin-bottom: 10px; font-size: 32px; }
-  .booking-room-copy p { font-size: 13px; }
-  .booking-amenities { gap: 8px 14px; padding-top: 26px; padding-bottom: 26px; }
-  .booking-amenities li { font-size: 12px; }
-  .booking-amenities .amenity-check { width: 16px; height: 16px; flex-basis: 16px; }
-  .booking-choices { min-height: calc(63.5vh - 96.5px); padding-top: 30px; padding-bottom: 34px; }
-  .date-choice { gap: 15px; font-size: 20px; }
-  .date-box { min-height: 230px; border-radius: 24px; }
-  .date-box strong { font-size: 17px; }
-  .price-hint { font-size: 16px; }
-  .booking-total p { margin: 18px 0 22px; font-size: 24px; }
-  .booking-total .btn.book { padding: 16px 24px; font-size: 22px; }
+  .booking-card { 
+    width: min(1100px, 84vw); 
+    max-width: none; }
+
+  .booking-room { min-height: 310px; }
+  .booking-cover { min-height: 310px; }
+  .booking-room-copy { padding: 28px 34px; }
+  .booking-room-copy h1 { margin-bottom: 12px; font-size: 38px; }
+  .booking-room-copy p { font-size: 14.5px; line-height: 1.45; }
+  .booking-amenities { gap: 12px 16px; padding: 28px 28px; }
+  .booking-amenities li { font-size: 14px; }
+  .booking-amenities .amenity-check { width: 19px; height: 19px; flex-basis: 19px; }
+
+  .booking-choices {
+    min-height: 3;
+    padding: 24px clamp(28px, 5vw, 80px) 30px;
+  }
+  .date-choice { gap: 10px; font-size: 17px; }
+  .date-box { min-height: 115px; border-radius: 18px; }
+  .date-box strong { font-size: 16px; }
+  .price-hint { font-size: 15px; }
+  .booking-total p { margin: 8px 0 14px; font-size: 22px; }
+  .booking-total .btn.book { padding: 13px 22px; font-size: 18px; }
 }
 @media (max-height: 620px) and (min-width: 721px) {
   .topbar { height: 68px; padding: 0 32px; }
@@ -170,30 +221,87 @@
     font-size: 14px; 
   }
   .booking-page .back-icon { width: 30px; height: 30px; font-size: 22px; }
-  .booking-card { width: min(1354px, 80vw, calc(171vh - 215px)); max-width: none; }
-  .booking-room { min-height: calc(36.5vh - 46px); }
-  .booking-room-copy { padding: 14px 20px; }
-  .booking-room-copy h1 { margin-bottom: 6px; font-size: 22px; }
-  .booking-room-copy p { font-size: 10px; line-height: 1.2; }
-  .booking-amenities { gap: 5px 10px; padding: 12px 18px 12px 24px; }
-  .booking-amenities li { gap: 7px; font-size: 9px; }
-  .booking-amenities .amenity-check { width: 13px; height: 13px; flex-basis: 13px; font-size: 9px; }
-  .booking-choices { min-height: calc(63.5vh - 80px); gap: 18px; padding: 14px 7% 20px; }
-  .date-choice { gap: 8px; font-size: 14px; }
-  .date-box { min-height: 130px; border-radius: 16px; }
-  .date-box strong { font-size: 13px; }
-  .booking-total .price-hint { font-size: 12px; }
-  .booking-total p { margin: 10px 0 12px; font-size: 17px; }
-  .booking-total .btn.book { padding: 11px 16px; border-radius: 12px; font-size: 15px; }
+  .booking-card { 
+    width: min(1354px, 80vw, calc(171vh - 215px)); 
+    max-width: none; 
+  }
+  .booking-room { 
+    min-height: calc(36.5vh - 46px); }
+  .booking-room-copy { 
+    padding: 14px 20px; }
+  .booking-room-copy h1 { 
+    margin-bottom: 6px; 
+    font-size: 22px; 
+  }
+  .booking-room-copy p { 
+    font-size: 10px; line-height: 1.2; 
+  }
+  .booking-amenities { 
+    gap: 5px 10px; 
+    padding: 12px 18px 12px 24px; 
+  }
+  .booking-amenities li { 
+    gap: 7px; 
+    font-size: 9px; }
+  .booking-amenities .amenity-check { 
+    width: 13px; 
+    height: 13px; 
+    flex-basis: 13px; 
+    font-size: 9px; }
+    
+  .booking-choices { 
+    min-height: calc(63.5vh - 80px); 
+    gap: 18px; 
+    padding: 14px 7% 20px; 
+  }
+  .date-choice { 
+    gap: 8px; font-size: 14px; 
+  }
+  .date-box { 
+    min-height: 130px; 
+    border-radius: 16px; 
+  }
+  .date-box strong { 
+    font-size: 13px; 
+  }
+  .booking-total .price-hint { 
+    font-size: 12px; 
+  }
+  .booking-total p { 
+    margin: 10px 0 12px; 
+    font-size: 17px; 
+  }
+  .booking-total .btn.book { 
+    padding: 11px 16px; 
+    border-radius: 12px; 
+    font-size: 15px; 
+  }
 }
 @media (max-width: 1050px) {
+  .booking-card { width: 92vw; }
   .booking-room { grid-template-columns: 32% 30% 38%; }
-  .booking-room-copy { padding: 30px 24px; }
-  .booking-amenities { padding: 28px 16px; gap: 10px; }
+  .booking-room-copy { padding: 24px 20px; }
+  .booking-amenities { padding: 24px 16px; gap: 10px; }
   .booking-amenities li { font-size: 12px; }
-  .booking-choices { padding: 38px 40px 60px; gap: 24px; }
-  .date-box { min-height: 240px; }
-  .booking-total .btn.book { padding: 16px 20px; font-size: 21px; }
+
+  .booking-choices {
+    min-height: 0;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    padding: 32px 32px 44px;
+  }
+  .date-box { min-height: 200px; }
+  .booking-total {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 8px;
+  }
+  .booking-total p { margin: 0; font-size: 24px; }
+  .booking-total .btn.book { padding: 14px 26px; font-size: 20px; }
 }
 @media (max-width: 720px) {
   .topbar { height: 68px; padding: 0 20px; }
@@ -203,7 +311,10 @@
   .nav-btn { font-size: 13px; }
   .booking-page { padding: 30px 15px 45px; }
   .booking-card { width: 100%; }
-  .booking-page .back-link { gap: 10px; font-size: 15px; }
+  .booking-page .back-link { 
+    gap: 10px;
+    font-size: 15px; 
+  }
   .booking-page .back-icon { width: 34px; height: 34px; font-size: 25px; }
   .booking-room { grid-template-columns: 1fr 1fr; }
   .booking-cover { min-height: 190px; }

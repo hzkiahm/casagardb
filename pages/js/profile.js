@@ -1,7 +1,7 @@
 (() => {
   const app = window.Casagar;
 
-  app.renderProfile = () => {
+  app.renderProfile = async () => {
     const user = app.getUser();
     if (!user) {
       app.renderAuth();
@@ -10,11 +10,31 @@
 
     const accounts = JSON.parse(localStorage.getItem("casagarAccounts") || "[]");
     const account = accounts.find((entry) => entry.email === user.email);
-    const password = account?.password || "";
-    const bookings = app
-      .getBookings()
-      .filter((booking) => booking.email === user.email || !booking.email)
-      .sort((a, b) => b.id - a.id);
+
+    let profileData = user;
+    let bookings = [];
+
+    try {
+      const response = await fetch(
+        `http://localhost:3000/profile/${encodeURIComponent(user.email)}`
+      );
+      if (response.ok) {
+        const data = await response.json();
+        if (data.profile) {
+          profileData = { ...user, ...data.profile };
+          localStorage.setItem("casagarUser", JSON.stringify(profileData));
+        }
+        bookings = data.reservations || [];
+      }
+    } catch (error) {
+      console.error("Failed to fetch profile from MongoDB:", error);
+      bookings = app
+        .getBookings()
+        .filter((booking) => booking.email === user.email || !booking.email)
+        .sort((a, b) => b.id - a.id);
+    }
+
+    const password = profileData.password || account?.password || "";
 
     const transactions = bookings.length
       ? bookings.map((booking) => app.renderTransaction(booking)).join("")
@@ -43,19 +63,19 @@
               <form id="profileForm" class="profile-form">
                 <div class="profile-field">
                   <label for="profileName">Fullname</label>
-                  <input id="profileName" name="name" value="${app.escapeHtml(user.name)}" disabled required>
+                  <input id="profileName" name="name" value="${app.escapeHtml(profileData.name || "")}" disabled required>
                 </div>
                 <div class="profile-field">
                   <label for="profileAddress">Address</label>
-                  <input id="profileAddress" name="address" value="${app.escapeHtml(user.address || "")}" placeholder="Add your address" disabled>
+                  <input id="profileAddress" name="address" value="${app.escapeHtml(profileData.address || "")}" placeholder="Add your address" disabled>
                 </div>
                 <div class="profile-field">
                   <label for="profileEmail">Email</label>
-                  <input id="profileEmail" value="${app.escapeHtml(user.email)}" disabled>
+                  <input id="profileEmail" value="${app.escapeHtml(profileData.email)}" disabled>
                 </div>
                 <div class="profile-field">
                   <label for="profilePhone">Contact Number</label>
-                  <input id="profilePhone" name="phone" type="tel" value="${app.escapeHtml(user.phone || "")}" placeholder="Add your contact number" disabled>
+                  <input id="profilePhone" name="phone" type="tel" value="${app.escapeHtml(profileData.phone || "")}" placeholder="Add your contact number" disabled>
                 </div>
                 <div class="profile-field">
                   <label for="profilePassword">Password</label>
@@ -74,7 +94,7 @@
     `;
 
     app.bindNavigation();
-    app.bindProfileForm(user);
+    app.bindProfileForm(profileData);
   };
 
   app.renderTransaction = (booking) => `
@@ -105,32 +125,50 @@
       document.querySelector("#profileName").focus();
     });
 
-    form.addEventListener("submit", (event) => {
+    form.addEventListener("submit", async (event) => {
       event.preventDefault();
-      const updatedUser = {
-        ...app.getUser(),
+
+      const updatedPayload = {
+        email: user.email,
         name: form.elements.name.value.trim(),
         address: form.elements.address.value.trim(),
         phone: form.elements.phone.value.trim(),
+        password: form.elements.password.value,
       };
 
-      localStorage.setItem("casagarUser", JSON.stringify(updatedUser));
+      try {
+        const response = await fetch("http://localhost:3000/profile", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(updatedPayload),
+        });
 
-      const savedAccounts = JSON.parse(localStorage.getItem("casagarAccounts") || "[]");
-      const savedAccount = savedAccounts.find((entry) => entry.email === user.email);
-      if (savedAccount) {
-        savedAccount.name = updatedUser.name;
-        savedAccount.address = updatedUser.address;
-        savedAccount.phone = updatedUser.phone;
+        if (!response.ok) throw new Error("Failed to save profile to database");
 
-        const newPassword = form.elements.password.value;
-        if (newPassword) savedAccount.password = newPassword;
+        const savedCustomer = await response.json();
 
-        localStorage.setItem("casagarAccounts", JSON.stringify(savedAccounts));
+        const updatedUser = {
+          ...app.getUser(),
+          ...savedCustomer,
+        };
+        localStorage.setItem("casagarUser", JSON.stringify(updatedUser));
+
+        const savedAccounts = JSON.parse(localStorage.getItem("casagarAccounts") || "[]");
+        const savedAccount = savedAccounts.find((entry) => entry.email === user.email);
+        if (savedAccount) {
+          savedAccount.name = updatedUser.name;
+          savedAccount.address = updatedUser.address;
+          savedAccount.phone = updatedUser.phone;
+          if (updatedPayload.password) savedAccount.password = updatedPayload.password;
+          localStorage.setItem("casagarAccounts", JSON.stringify(savedAccounts));
+        }
+
+        app.notify("Profile updated.");
+        app.renderProfile();
+      } catch (error) {
+        console.error(error);
+        alert("Failed to update profile in database.");
       }
-
-      app.notify("Profile updated.");
-      app.renderProfile();
     });
   };
 })();

@@ -16,16 +16,17 @@
 .nav-btn { color: white; text-decoration: none; }
 .detail-wrap { width: 100%; max-width: 1020px; margin: 0 auto; padding: 28px 20px 55px; }
 .detail-top { width: 100%; max-width: 780px; margin: 0 auto 20px; }
+
 .back-link {
   position: absolute;
-  top: 120px; 
-  left: 90px; 
+  top: 100px; 
+  left: 75px; 
   display: inline-flex; 
   align-items: center; 
   gap: 16px; 
   color: var(--olive); 
   font-size: 20px;
-   text-decoration: none; 
+  text-decoration: none; 
 }
 .back-icon {
   display: grid;
@@ -41,9 +42,9 @@
 }
 .detail-card {
   display: grid;
-  grid-template-columns: minmax(0, 3.43fr) minmax(170px, 1fr);
+  grid-template-columns: 2.5fr 1fr; 
   width: 100%;
-  max-width: 900px;
+  max-width: 1300px;
   margin: 0 auto;
   overflow: hidden;
   background: #fff;
@@ -59,8 +60,8 @@
   background: #e7e3d8 center / cover no-repeat; */
   position: relative;
   width: 100%;
-  max-width: 1354px;
-  height: clamp(480px, 150vw, 300px); /*pic naadjust*/
+  max-width: 1200px;
+  height: clamp(400px, 200vw, 350px); /*pic naadjust*/
   margin: 0;
   background: #e7e3d8 center / cover no-repeat;
 }
@@ -84,8 +85,10 @@
   left: 16px; }
 .carousel-arrow.next { 
   right: 16px; }
-.carousel.single-photo .carousel-arrow,
-.carousel.single-photo .carousel-dots { 
+.carousel.single-photo 
+.carousel-arrow,
+.carousel.single-photo 
+.carousel-dots { 
   display: none; }
 .carousel-dots {
   position: absolute;
@@ -106,26 +109,27 @@
 .carousel-dot.active { background: white; }
 .detail-copy { 
   min-height: 136px; 
-  padding: 20px 28px; }
+  padding: 20px 28px; 
+}
 .detail-copy h1 {
   margin: 0 0 12px;
   color: var(--olive);
-  font: 800 21px Manrope, sans-serif;
+  font: 950 21px Manrope, sans-serif;
   text-transform: uppercase;
 }
 .detail-copy p { 
   max-width: 700px; 
   margin: 0; color: #77776d; 
-  font-size: 11px; 
+  font-size: 14px; 
   line-height: 1.5; 
   overflow-wrap: break-word; 
 }
 .detail-side {
   display: flex;
-  max-width: 1354px;
+  max-width: 1200px;
   flex-direction: column;
   padding: 90px 15px 30px;
-  min-height: calc(90vh - 68px);
+  min-height: calc(60vh - 68px);
   border-left: 1px solid var(--line);
 }
 .amenity-list { 
@@ -134,7 +138,13 @@
   margin: 0; 
   padding: -10px 10px 20px; 
   list-style: none; }
-.amenity-list li { display: flex; align-items: center; gap: 8px; color: #555b43; font-size: 10px; white-space: nowrap; }
+.amenity-list li { 
+  display: flex; 
+  align-items: center; 
+  gap: 5px; color: #555b43; 
+  font-size: 12px; 
+  white-space: nowrap; 
+}
 .amenity-check {
   display: grid;
   width: 13px;
@@ -173,10 +183,18 @@
 .room-card:focus-visible { outline: 3px solid #d29332; outline-offset: 3px; }
 @media (max-width: 680px) {
   .detail-wrap { padding: 22px 14px 40px; }
-  .detail-card { grid-template-columns: 1fr; }
-  .carousel { height: 250px; }
+  .detail-card { 
+    grid-template-columns: 1.75fr 1fr; }
+  .carousel { 
+    height: 250px; 
+    
+  }
   .detail-copy { min-height: 0; padding: 21px; }
-  .detail-side { gap: 20px; padding: 21px; border-top: 1px solid var(--line); border-left: 0; }
+  .detail-side { 
+    gap: 20px; 
+    padding: 21px; 
+    border-top: 1px solid var(--line); 
+    border-left: 0; }
   .amenity-list { grid-template-columns: 1fr 1fr; }
   .detail-book { display: flex; align-items: center; justify-content: space-between; padding-top: 0; }
   .detail-price { margin: 0; }

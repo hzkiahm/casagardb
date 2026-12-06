@@ -71,48 +71,52 @@
     });
   };
 
-  app.createAccount = ({ name, phone, email, password, confirm }) => {
+app.createAccount = async ({ name, phone, email, password, confirm }) => {
     if (password !== confirm) {
       app.notify("Passwords do not match.");
       return;
     }
 
-    const accounts = JSON.parse(localStorage.getItem("casagarAccounts") || "[]");
-    if (accounts.some((account) => account.email === email)) {
-      app.notify("An account with this email already exists.");
-      return;
-    }
+    try {
+      const response = await fetch("http://localhost:3000/signup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, phone, email, password }),
+      });
 
-    const account = { name, phone, email, password };
-    accounts.push(account);
-    localStorage.setItem("casagarAccounts", JSON.stringify(accounts));
-    localStorage.setItem(
-      "casagarUser",
-      JSON.stringify({ name, phone, email }),
-    );
-    window.location.href = "rooms.html";
+      const data = await response.json();
+      if (!response.ok) {
+        app.notify(data.error || "Failed to create account.");
+        return;
+      }
+
+      localStorage.setItem("casagarUser", JSON.stringify(data));
+      window.location.href = "rooms.html";
+    } catch (error) {
+      console.error(error);
+      app.notify("Cannot connect to server. Make sure server.js is running.");
+    }
   };
 
-  app.logIn = (email, password) => {
-    const accounts = JSON.parse(localStorage.getItem("casagarAccounts") || "[]");
-    const account = accounts.find(
-      (entry) => entry.email === email && entry.password === password,
-    );
+  app.logIn = async (email, password) => {
+    try {
+      const response = await fetch("http://localhost:3000/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+      });
 
-    if (!account) {
-      app.notify("Email or password is incorrect. Create an account to get started.");
-      return;
+      const data = await response.json();
+      if (!response.ok) {
+        app.notify(data.error || "Email or password is incorrect.");
+        return;
+      }
+
+      localStorage.setItem("casagarUser", JSON.stringify(data));
+      window.location.href = "rooms.html";
+    } catch (error) {
+      console.error(error);
+      app.notify("Cannot connect to server. Make sure server.js is running.");
     }
-
-    localStorage.setItem(
-      "casagarUser",
-      JSON.stringify({
-        name: account.name,
-        phone: account.phone || "",
-        address: account.address || "",
-        email: account.email,
-      }),
-    );
-    window.location.href = "rooms.html";
   };
 })();
