@@ -4,6 +4,10 @@ INF248
 2. Recaña, Fiona Mai R.
 3. Taguinod, Ginziel S.
 
+Documentation: https://nationalueduph-my.sharepoint.com/:w:/r/personal/recanafr_students_national-u_edu_ph/Documents/Microsoft%20Teams%20Chat%20Files/MAGALONA_RECA%C3%91A_TAGUINOD_CTINASSL_SECTION_TERM_AY_Activity1.4.docx?d=wa1bbbef0289c4622ac260ffdba105464&csf=1&web=1&e=sINnR1
+
+Figma link: https://www.figma.com/design/Zo68eYTjvO35pM9p2axepj/casa_gar?node-id=0-1&t=PgORK4AN7zHUkaZm-1
+
 # Casagar
 
 ## Description
