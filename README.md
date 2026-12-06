@@ -1,5 +1,12 @@
+#### Submitted by:
+INF248
+1. Magalona, Hezekiah A.
+2. Recaña, Fiona Mai R.
+3. Taguinod, Ginziel S.
+
 # Casagar
 
+## Description
 Casagar is a room reservation prototype with an Express API and MongoDB storage.
 
 ## Run locally
